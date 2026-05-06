@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Data Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px;
+            box-sizing: border-box;
+        }
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+        button {
+            padding: 10px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit { background: green; color: white; }
+        .reset { background: orange; color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        .icon-aksi {
+            width: 20px;
+            height: 20px;
+            object-fit: cover;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Form Data Mahasiswa</h2>
+
+<form id="formMahasiswa">
+    <label>NIM</label>
+    <input type="text" id="nim" required placeholder="Masukkan NIM">
+
+    <label>Nama</label>
+    <input type="text" id="nama" required placeholder="Masukkan Nama Lengkap">
+
+    <label>Alamat</label>
+    <textarea id="alamat" required placeholder="Masukkan Alamat Lengkap"></textarea>
+
+    <label>Jenis Kelamin</label><br>
+    <input type="radio" name="jenis kelamin" value="Pria"> Pria
+    <input type="radio" name="jenis kelamin" value="Wanita"> Wanita
+    <br><br>
+
+    <label>Tanggal Lahir</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="tanggal" required></select>
+        <select id="bulan" required>
+            <option value="01">Januari</option>
+            <option value="02">Februari</option>
+            <option value="03">Maret</option>
+            <option value="04">April</option>
+            <option value="05">Mei</option>
+            <option value="06">Juni</option>
+            <option value="07">Juli</option>
+            <option value="08">Agustus</option>
+            <option value="09">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+        </select>
+        <select id="tahun" required></select>
+    </div>
+
+    <label>Password</label>
+    <input type="password" id="password" required placeholder="Masukkan Password">
+
+    <button type="submit" class="submit">Submit</button>
+    <button type="reset" class="reset">Reset</button>
+</form>
+
+<h2>Data Mahasiswa</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Alamat</th>
+            <th>Jenis Kelamin</th>
+            <th>TTL</th>
+            <th>Password</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+    const form = document.getElementById("formMahasiswa");
+    const tableBody = document.getElementById("tableBody");
+
+    // ===== DROPDOWN TANGGAL =====
+    function isiTanggal(max = 31) {
+        const tgl = document.getElementById("tanggal");
+        tgl.innerHTML = "";
+        for (let i = 1; i <= max; i++) {
+            tgl.innerHTML += `<option value="${i}">${i}</option>`;
+        }
+    }
+    isiTanggal();
+
+    document.getElementById("bulan").addEventListener("change", function() {
+        const bulan = this.value;
+        let maxHari = 31;
+        if (["04","06","09","11"].includes(bulan)) maxHari = 30;
+        if (bulan === "02") maxHari = 28;
+        isiTanggal(maxHari);
+    });
+
+    // ===== DROPDOWN TAHUN =====
+    const currentYear = new Date().getFullYear();
+    for (let i = 1990; i <= currentYear; i++) {
+        document.getElementById("tahun").innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    // ===== LOAD DATA =====
+    window.onload = function() {
+        const data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+        data.forEach(d => tambahBaris(d));
+    };
+
+    // ===== SUBMIT =====
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        // Mengambil nilai dan menghapus spasi di awal/akhir dengan .trim()
+        const nim = document.getElementById("nim").value.trim();
+        const nama = document.getElementById("nama").value.trim();
+        const alamat = document.getElementById("alamat").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        // Validasi Radio Button (Jenis Kelamin)
+        const selectedJenisKelamin = document.querySelector('input[name="jenis kelamin"]:checked');
+        
+        // CEK APAKAH ADA YANG KOSONG
+        if (!nim || !nama || !alamat || !password || !selectedJenisKelamin) {
+            alert("Gagal! Semua kolom wajib diisi dengan benar.");
+            return;
+        }
+
+        // Validasi NIM (Hanya Angka)
+        if (!/^\d+$/.test(nim)) {
+            alert("NIM harus berupa angka!");
+            return;
+        }
+        // Validasi Nama (Hanya Huruf dan Spasi)
+        if (!/^[a-zA-Z\s]+$/.test(nama)) {
+            alert("Nama hanya boleh berisi huruf!");
+            return;
+        }
+        // VALIDASI NIM DUPLIKAT
+        const rows = tableBody.querySelectorAll("tr");
+        for (let r of rows) {
+            if (r.children[0].innerText === nim) {
+                alert("NIM sudah ada dalam tabel!");
+                return;
+            }
+        }
+
+        const jeniskelamin = selectedJenisKelamin.value;
+        let tanggal = document.getElementById("tanggal").value.padStart(2, "0");
+        const bulan = document.getElementById("bulan").value;
+        const tahun = document.getElementById("tahun").value;
+        const ttl = `${tanggal}-${bulan}-${tahun}`;
+
+        const dataBaru = { nim, nama, alamat, jeniskelamin, ttl, password };
+        tambahBaris(dataBaru);
+
+        // SIMPAN KE LOCALSTORAGE
+        let data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+        data.push(dataBaru);
+        localStorage.setItem("mahasiswa", JSON.stringify(data));
+
+        form.reset();
+    });
+
+    function tambahBaris(d) {
+        const row = document.createElement("tr");
+
+        // Membuat efek bintang untuk password
+        // .repeat(d.password.length) akan membuat bintang sepanjang password asli
+        const maskedPassword = "*".repeat(d.password.length);
+
+        row.innerHTML = `
+            <td>${d.nim}</td>
+            <td>${d.nama}</td>
+            <td>${d.alamat}</td>
+            <td>${d.jeniskelamin}</td>
+            <td>${d.ttl}</td>
+            <td data-real-pass="${d.password}">${maskedPassword}</td> 
+            <td class="aksi">
+                <a href="#" onclick="editRow(this)">
+                    <img src="pensil.png" alt="Edit" class="icon-aksi">
+                </a>
+                <a href="#" onclick="deleteRow(this)">
+                    <img src="garbage.png" alt="Hapus" class="icon-aksi">
+                </a>
+            </td>
+        `;
+        tableBody.appendChild(row);
+    }
+
+    function deleteRow(el) {
+        if(!confirm("Hapus data ini?")) return;
+        const row = el.parentElement.parentElement;
+        const nim = row.children[0].innerText;
+        row.remove();
+        let data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+        data = data.filter(d => d.nim !== nim);
+        localStorage.setItem("mahasiswa", JSON.stringify(data));
+    }
+
+    function editRow(el) {
+        const row = el.parentElement.parentElement;
+        const cells = row.children;
+
+        document.getElementById("nim").value = cells[0].innerText;
+        document.getElementById("nama").value = cells[1].innerText;
+        document.getElementById("alamat").value = cells[2].innerText;
+        // Ambil password asli dari attribute data-real-pass, bukan dari teks bintangnya
+        document.getElementById("password").value = cells[5].getAttribute("data-real-pass");
+
+        const nimLama = cells[0].innerText;
+        row.remove();
+        let data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+        data = data.filter(d => d.nim !== nimLama);
+        localStorage.setItem("mahasiswa", JSON.stringify(data));
+    }
+</script>
+
+</body>
+</html>
