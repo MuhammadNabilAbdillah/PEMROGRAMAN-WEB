@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aplikasi To-Do List - Dengan Fitur Hapus</title>
+    <style>
+        /* Style opsional agar tampilan tombol hapus sedikit berjarak */
+        li { margin-bottom: 5px; }
+        .btn-hapus { margin-left: 10px; color: red; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>To-Do List Sederhana</h2>
+    <input type="text" id="input-todo" placeholder="Ketik tugas baru...">
+    <button onclick="tambahTugas()">Tambah</button>
+    <ul id="daftar-tugas"></ul>
+
+    <script>
+    var tugas = [];
+
+    function tambahTugas() {
+        var inputElement = document.getElementById("input-todo");
+        // Memastikan input tidak kosong sebelum dimasukkan ke array
+        if (inputElement.value.trim() !== "") {
+            tugas.push(inputElement.value);
+            inputElement.value = "";
+            tampilkanDaftar();
+        }
+    }
+
+    function tampilkanDaftar() {
+        var daftarElement = document.getElementById("daftar-tugas");
+        daftarElement.innerHTML = "";
+        
+        for (let i = 0; i < tugas.length; i++) {
+            // Membuat baris list beserta tombol hapus yang mengirimkan indeks data (i)
+            daftarElement.innerHTML += "<li>" + tugas[i] + 
+                " <button class='btn-hapus' onclick='hapusTugas(" + i + ")'>Hapus</button></li>";
+        }
+    }
+
+    // Fungsi baru untuk menghapus item berdasarkan indeksnya
+    function hapusTugas(index) {
+        // Menggunakan splice untuk menghapus 1 elemen pada indeks yang dipilih
+        tugas.splice(index, 1);
+        // Menampilkan kembali daftar terbaru setelah data di dalam array berubah
+        tampilkanDaftar();
+    }
+    </script>
+</body>
+</html>

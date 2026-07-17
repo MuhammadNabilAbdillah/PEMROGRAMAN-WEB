@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Latihan Manipulasi DOM - Modifikasi</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        #judul { color: steelblue; }
+        button { padding: 10px 15px; font-size: 36px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1 id="judul">Selamat Datang di Praktikum JavaScript</h1>
+    <button onclick="ubahTeks()">Ubah Teks Judul</button>
+    
+    <script>
+        function ubahTeks() {
+            var elemenJudul = document.getElementById("judul");
+            
+            // Mengubah konten teks
+            elemenJudul.innerHTML = "Teks Berhasil Diubah!";
+            
+            // Mengubah warna teks menjadi crimson
+            elemenJudul.style.color = "crimson";
+            
+            // MODIFIKASI: Mengubah ukuran font menjadi 36px
+            elemenJudul.style.fontSize = "36px";
+        }
+    </script>
+</body>
+</html>

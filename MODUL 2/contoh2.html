@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Gabungan Praktikum CSS</title>
+    
+    <!-- 1. INTERNAL CSS (Dari file internal_css.htm) -->
+    <style>
+        body {
+            background-color: linen;
+        }
+        h1 {
+            color: maroon;
+            margin-left: 40px;
+        }
+        
+        /* Tambahan class pembantu agar contoh External CSS 
+           dan Inline CSS bisa tampil bersamaan dalam satu halaman */
+        .ex-body {
+            background-color: lightblue;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+        }
+        .ex-h1 {
+            color: navy;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================================================== -->
+    <!-- Bagian 1: INLINE CSS (Dari file inline_css.htm) -->
+    <!-- ==================================================== -->
+    <div>
+        <h1 style="color:blue;text-align:center;">This is a heading (Inline)</h1>
+        <p style="color:red;">This is a paragraph. (Inline)</p>
+    </div>
+
+    <hr>
+
+    <!-- ==================================================== -->
+    <!-- Bagian 2: INTERNAL CSS (Dari file internal_css.htm) -->
+    <!-- ==================================================== -->
+    <div>
+        <h1>This is a heading (Internal)</h1>
+        <p>This is a paragraph. (Internal)</p>
+    </div>
+
+    <hr>
+
+    <!-- ==================================================== -->
+    <!-- Bagian 3: EXTERNAL CSS (Simulasi dari file mystyle.css) -->
+    <!-- ==================================================== -->
+    <div class="ex-body">
+        <h1 class="ex-h1">This is a heading (External)</h1>
+        <p>This is a paragraph. (External)</p>
+    </div>
+
+</body>
+</html>

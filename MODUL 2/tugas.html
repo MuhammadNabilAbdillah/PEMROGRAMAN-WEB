@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas Praktikum Bootstrap - Table & Card</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+  <div class="container py-5">
+    
+    <div class="card shadow-sm mb-5">
+      <div class="card-header bg-dark text-white font-weight-bold">
+        Informasi Praktikum Modul 2
+      </div>
+      <div class="card-body">
+        <h5 class="card-title text-primary">Pengenalan CSS Framework (Bootstrap)</h5>
+        <p class="card-text">
+          Halaman ini dibuat untuk memenuhi tugas praktikum pemrograman web mengenai pemanfaatan kelas utilitas komponen 
+          tabel responsif dan kartu info (*cards*) demi menghasilkan antarmuka grid yang terstruktur.
+        </p>
+        <span class="badge badge-info">Status: Selesai</span>
+        <span class="badge badge-success">Revisi: 01</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <h3 class="font-weight-bold text-secondary">Data Nilai Praktikum Mahasiswa</h3>
+      <p class="text-muted small">Tabel di bawah ini menggunakan kombinasi kelas .table-striped, .table-hover, dan contextual classes.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped table-hover text-center">
+        <thead class="thead-dark">
+          <tr>
+            <th>No</th>
+            <th>NIM</th>
+            <th>Nama Lengkap</th>
+            <th>Mata Kuliah</th>
+            <th>Nilai Huruf</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table-success">
+            <td>1</td>
+            <td>202501001</td>
+            <td>Abadi Nugroho</td>
+            <td>Pemrograman Web</td>
+            <td class="font-weight-bold">A</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>202501002</td>
+            <td>Budi Setiawan</td>
+            <td>Pemrograman Web</td>
+            <td class="font-weight-bold">B+</td>
+          </tr>
+          <tr class="table-warning">
+            <td>3</td>
+            <td>202501003</td>
+            <td>Citra Lestari</td>
+            <td>Pemrograman Web</td>
+            <td class="font-weight-bold">B</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>202501004</td>
+            <td>Dedi Kurniawan</td>
+            <td>Pemrograman Web</td>
+            <td class="font-weight-bold">A-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

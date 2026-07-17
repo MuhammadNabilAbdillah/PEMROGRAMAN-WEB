@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan Desain Responsif - STITEK Bontang</title>
+  <style>
+    /* ======================================================= */
+    /* GAYA DEFAULT (DESKTOP / LAYAR LEBAR)                   */
+    /* ======================================================= */
+    body {
+      background-color: lightblue; /* Latar belakang biru untuk desktop */
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      transition: background-color 0.3s ease; /* Efek transisi warna smooth */
+    }
+
+    /* Ukuran teks adaptif untuk desktop */
+    .status-teks {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Grid layout 3 kolom */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .grid-item {
+      background-color: #2196F3;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* ======================================================= */
+    /* MEDIA QUERY (SMARTPHONE / LAYAR MAKSIMAL 600px)         */
+    /* ======================================================= */
+    @media only screen and (max-width: 600px) {
+      body {
+        background-color: lightcoral; /* Berubah menjadi merah/coral di smartphone */
+      }
+
+      /* Ukuran teks mengecil otomatis di layar smartphone */
+      .status-teks {
+        font-size: 18px;
+      }
+
+      /* Grid berubah susunannya menjadi 1 kolom saja */
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .grid-item {
+        font-size: 16px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status-teks">
+    Ukuran Teks & Warna Latar Ini Adaptif Mengikuti Layar Perangkat!
+  </div>
+
+  <div class="grid-container">
+    <div class="grid-item">Kotak Konten 1</div>
+    <div class="grid-item">Kotak Konten 2</div>
+    <div class="grid-item">Kotak Konten 3</div>
+  </div>
+
+</body>
+</html>

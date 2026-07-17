@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan CSS Grid - STITEK Bontang</title>
+  <style>
+    /* Mengatur kontainer utama menjadi CSS Grid */
+    .grid-container {
+      display: grid;
+      /* Membuat 3 kolom dengan lebar seimbang (1 bagian fr / pecahan) */
+      grid-template-columns: repeat(3, 1fr);
+      /* Membuat 2 baris dengan tinggi otomatis atau ditentukan */
+      grid-template-rows: 100px 100px;
+      /* Mengatur jarak antar grid item sebesar 15px sesuai instruksi */
+      gap: 15px;
+      background-color: #f5f5f5;
+      padding: 15px;
+      border: 1px solid #ccc;
+    }
+
+    /* Gaya dasar untuk semua grid item */
+    .grid-item {
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+    }
+
+    /* Memberikan warna latar belakang berbeda untuk setiap item */
+    .item-1 { background-color: #e74c3c; } /* Merah */
+    .item-2 { background-color: #3498db; } /* Biru */
+    .item-3 { background-color: #2ecc71; } /* Hijau */
+    .item-4 { background-color: #f1c40f; } /* Kuning */
+    .item-5 { background-color: #9b59b6; } /* Ungu */
+    .item-6 { background-color: #e67e22; } /* Jingga */
+
+    /* Mengatur Item 1 agar menempati dua kolom sekaligus menggunakan grid-column-span */
+    .item-span-2 {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Halaman Latihan CSS Grid</h2>
+  
+  <div class="grid-container">
+    <!-- Item 1 diberikan kelas tambahan agar memanjang melewati dua kolom -->
+    <div class="grid-item item-1 item-span-2">Item 1 (Membentang 2 Kolom)</div>
+    <div class="grid-item item-2">Item 2</div>
+    <div class="grid-item item-3">Item 3</div>
+    <div class="grid-item item-4">Item 4</div>
+    <div class="grid-item item-5">Item 5</div>
+    <!-- Catatan: Karena Item 1 mengambil space 2 kolom, Item 6 otomatis bergeser ke baris baru/luar jika melebihi kuota grid standar -->
+    <div class="grid-item item-6">Item 6</div>
+  </div>
+
+</body>
+</html>

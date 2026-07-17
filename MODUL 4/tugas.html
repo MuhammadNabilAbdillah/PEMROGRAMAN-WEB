@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toko Elektronik</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .header { background-color: #333; color: white; padding: 10px; text-align: center; }
+        .container { display: flex; margin-top: 20px; gap: 20px; }
+        .Kolom-Kiri { flex: 2; background: white; padding: 20px; border: 1px solid #ccc; }
+        .Kolom-Kanan { flex: 1; background: white; padding: 20px; border: 1px solid #ccc; }
+        .slideshow-box { text-align: center; position: relative; margin-bottom: 20px; }
+        #slideshow-image { width: 100%; max-width: 300px; height: 200px; object-fit: contain; }
+        .daftar-item { cursor: pointer; color: blue; text-decoration: underline; margin-bottom: 5px; }
+        .error { color: red; font-size: 0.9em; }
+        .struk-box { background: #eef7ee; border: 2px dashed green; padding: 15px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Header & Waktu Transaksi -->
+    <div class="header">
+        <h2>Toko Elektronik</h2>
+        <p id="waktu-transaksi">Loading waktu...</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- 2 & 3. Display Produk & Daftar Produk -->
+        <div class="Kolom-Kiri">
+            <h3>Detail Produk</h3>
+            <div class="slideshow-box">
+                <img id="slideshow-image" src="" alt="Foto Produk">
+                <br><br>
+                <button onclick="gantiGambar(-1)">Previous</button>
+                <button onclick="gantiGambar(1)">Next</button>
+            </div>
+            <h4 id="produk-nama">-</h4>
+            <h4 id="produk-harga" style="color: red;">Rp 0</h4>
+            
+            <hr>
+            <h4>Daftar Produk:</h4>
+            <ul id="daftar-produk"></ul>
+        </div>
+
+        <!-- 4. Form Pemesanan -->
+        <div class="Kolom-Kanan">
+            <h3>Form Pemesanan</h3>
+            <label>Nama Pemesan:</label><br>
+            <input type="text" id="nama-pemesan"><br>
+            <small id="error-nama" class="error"></small><br>
+
+            <label>Jumlah Pesan:</label><br>
+            <input type="number" id="jumlah-pesan" value="1"><br>
+            <small id="error-jumlah" class="error"></small><br>
+
+            <label>Kode Promo:</label><br>
+            <input type="text" id="kode-promo" placeholder="Contoh: DISKON10"><br><br>
+
+            <button onclick="prosesPemesanan()" style="width: 100%; padding: 10px; background: green; color: white; border: none; cursor: pointer;">Pesan Sekarang</button>
+        </div>
+
+    </div>
+
+    <!-- 5. Area Output Struk -->
+    <div id="area-struk" class="struk-box" style="display: none;">
+        <h3>🧾 Ringkasan Pesanan</h3>
+        <p><b>Order ID:</b> <span id="struk-id"></span></p>
+        <p><b>Nama Pemesan:</b> <span id="struk-pemesan"></span></p>
+        <p><b>Produk:</b> <span id="struk-produk"></span></p>
+        <p><b>Jumlah:</b> <span id="struk-jumlah"></span></p>
+        <hr>
+        <p><b>Subtotal:</b> <span id="struk-subtotal"></span></p>
+        <p><b>Potongan:</b> <span id="struk-potongan" style="color: red;"></span></p>
+        <hr>
+        <h4><b>Total Akhir:</b> <span id="struk-total" style="color: green;"></span></h4>
+    </div>
+
+    <!-- Logika JavaScript -->
+    <script>
+        // Data Array Objek Produk
+        var produkData = [
+            {
+                nama: "Laptop ASUS",
+                harga: 10000000,
+                gambar: [
+                    "foto laptop.jpg",
+                    "foto laptop.jpg"
+                ]
+            },
+            {
+                nama: "Smartphone Samsung",
+                harga: 5000000,
+                gambar: [
+                    "foto samsung.jpg",
+                    "foto samsung.jpg"
+                ]
+            },
+            {
+                nama: "Headphone Sony",
+                harga: 2000000,
+                gambar: [
+                    "foto headphone.jpg",
+                    "foto headphone.jpg"
+                ]
+            }
+        ];
+
+        var produkAktifIndex = 0;
+        var gambarAktifIndex = 0;
+
+        // 1. Jam Digital
+        function updateWaktu() {
+            var sekarang = new Date();
+            var jam = sekarang.getHours();
+            var menit = sekarang.getMinutes();
+            var detik = eigenstates = sekarang.getSeconds();
+            
+            jam = (jam < 10 ? "0" : "") + jam;
+            menit = (menit < 10 ? "0" : "") + menit;
+            detik = (detik < 10 ? "0" : "") + detik;
+
+            document.getElementById("waktu-transaksi").innerText = jam + ":" + menit + ":" + detik;
+        }
+        setInterval(updateWaktu, 1000);
+        updateWaktu();
+
+        // 2. Render Daftar Produk Menggunakan Perulangan
+        function tampilkanDaftarProduk() {
+            var ul = document.getElementById("daftar-produk");
+            ul.innerHTML = "";
+            for (let i = 0; i < produkData.length; i++) {
+                ul.innerHTML += "<li class='daftar-item' onclick='pilihProduk(" + i + ")'>" + produkData[i].nama + "</li>";
+            }
+        }
+
+        // 3. Update Tampilan Utama & Ganti Produk
+        function pilihProduk(index) {
+            produkAktifIndex = index;
+            gambarAktifIndex = 0; 
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            var produk = produkData[produkAktifIndex];
+            document.getElementById("produk-nama").innerText = produk.nama;
+            document.getElementById("produk-harga").innerText = "Rp " + produk.harga;
+            document.getElementById("slideshow-image").src = produk.gambar[gambarAktifIndex];
+        }
+
+        // 4. Slideshow Gambar
+        function gantiGambar(arah) {
+            var totalGambar = produkData[produkAktifIndex].gambar.length;
+            gambarAktifIndex += arah;
+
+            if (gambarAktifIndex >= totalGambar) { gambarAktifIndex = 0; }
+            if (gambarAktifIndex < 0) { gambarAktifIndex = totalGambar - 1; }
+            
+            updateDisplay();
+        }
+
+        // 5. Validasi Form & Logika Hitung Total
+        function prosesPemesanan() {
+            var nama = document.getElementById("nama-pemesan").value;
+            var jumlah = parseInt(document.getElementById("jumlah-pesan").value);
+            var promo = document.getElementById("kode-promo").value;
+
+            document.getElementById("error-nama").innerText = "";
+            document.getElementById("error-jumlah").innerText = "";
+
+            if (nama == "") {
+                document.getElementById("error-nama").innerText = "Nama tidak boleh kosong!";
+                return;
+            }
+            if (isNaN(jumlah) || jumlah <= 0) {
+                document.getElementById("error-jumlah").innerText = "Jumlah harus lebih dari 0!";
+                return;
+            }
+
+            var produk = produkData[produkAktifIndex];
+            var subtotal = produk.harga * jumlah;
+            var potongan = 0;
+
+            if (promo.toUpperCase() == "DISKON10") {
+                potongan = subtotal * 0.1; 
+            }
+
+            var totalAkhir = subtotal - potongan;
+
+            var acak = Math.floor(Math.random() * 90000) + 10000; 
+            var orderId = "INV-" + acak;
+
+            document.getElementById("struk-id").innerText = orderId;
+            document.getElementById("struk-pemesan").innerText = nama;
+            document.getElementById("struk-produk").innerText = produk.nama;
+            document.getElementById("struk-jumlah").innerText = jumlah;
+            document.getElementById("struk-subtotal").innerText = "Rp " + subtotal;
+            document.getElementById("struk-potongan").innerText = "Rp " + potongan;
+            document.getElementById("struk-total").innerText = "Rp " + totalAkhir;
+
+            document.getElementById("area-struk").style.display = "block";
+        }
+
+        tampilkanDaftarProduk();
+        updateDisplay();
+    </script>
+</body>
+</html>

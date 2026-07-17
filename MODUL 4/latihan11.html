@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>Image Slideshow - 5 Gambar</title></head>
+<body>
+    <h2>Galeri Gambar</h2>
+    <img id="slideshow-image" src="" alt="Slideshow" width="300">
+    <br>
+    <button onclick="gantiGambar(-1)">Previous</button>
+    <button onclick="gantiGambar(1)">Next</button>
+
+    <script>
+        // Memodifikasi array dengan menambahkan dua URL gambar baru sesuai petunjuk latihan
+        var gambar = [
+            "foto 1.jpg",
+            "foto 2.jpg",
+            "foto 3.jpg",
+            "foto 4.jpg", // Tambahan 1
+            "foto 5.jpg"  // Tambahan 2
+        ];
+        
+        var indexGambar = 0;
+        var imageElement = document.getElementById("slideshow-image");
+
+        function tampilkanGambar() {
+            imageElement.src = gambar[indexGambar];
+        }
+
+        function gantiGambar(arah) {
+            indexGambar += arah;
+            
+            // Logika sirkular dinamis mengikuti panjang array (gambar.length)
+            if (indexGambar >= gambar.length) {
+                indexGambar = 0;
+            }
+            if (indexGambar < 0) {
+                indexGambar = gambar.length - 1;
+            }
+            
+            tampilkanGambar();
+        }
+
+        // Tampilkan gambar pertama saat halaman dimuat
+        tampilkanGambar();
+    </script>
+</body>
+</html>

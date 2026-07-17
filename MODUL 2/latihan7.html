@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan Flexbox CSS</title>
+  <style>
+    /* Mengatur kontainer utama menjadi flexbox */
+    .container {
+      display: flex;
+      justify-content: space-around; /* Membuat item tersebar merata dengan ruang di sekitarnya */
+      align-items: center;           /* Membuat item sejajar di tengah secara vertikal */
+      background-color: #f0f0f0;     /* Warna latar belakang kontainer (opsional) */
+      height: 200px;                 /* Memberikan tinggi kontainer agar efek align-items center terlihat */
+      border: 2px dashed #999;
+    }
+
+    /* Mengatur gaya visual untuk setiap item di dalam kontainer */
+    .item {
+      background-color: lightcoral;
+      padding: 20px;
+      margin: 10px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="item">Item 1</div>
+    <div class="item">Item 2</div>
+    <div class="item">Item 3</div>
+  </div>
+
+</body>
+</html>
